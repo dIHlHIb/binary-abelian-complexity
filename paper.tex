@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonautomatic differences of abelian complexity in binary uniform fixed points},pdfauthor={dIHlHIb}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\head}[1]{\textbf{#1}}
+\newcommand{\tagline}[1]{\par{\small\itshape #1}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Nonautomatic differences of abelian complexity\\[3pt] in binary uniform fixed points\par}
+\medskip
+GitHub user dIHlHIb
+\end{center}
+
+\head{Abstract.} For each $q\ge 16$ we give a primitive binary substitution of constant length $q$ whose abelian complexity has a first difference that no finite automaton reading base-$q$ digits can compute. The same holds for the minimum and maximum zero counts. This answers Conjecture 10 of Blanchet-Sadri, Seita and Wise in the negative. A restriction on the two letters at the ends of a window can lose three units of optimality at one scale and regain one unit at each later scale. The time at which it catches up is visible in an unrestricted count.
+
+\heading{1. The question and the example}
+For an infinite binary word $x$, write $z_m(n)$ and $z_M(n)$ for the least and greatest number of zeros in a length-$n$ factor. The abelian complexity $\rho(n)$ counts such factors up to permutation of letters. Put $\Delta f(n)=f(n+1)-f(n)$ for $n\ge 0$. A sequence is $q$-automatic if a finite automaton with output computes its value on the ordinary base-$q$ representation of its index, most significant digit first.
+
+For a binary $q$-uniform morphism let $d$ be the absolute difference of the zero counts of its two images. Blanchet-Sadri, Seita and Wise [1, Theorem 5 and Corollary 1] proved automaticity of all three differences for fixed points with $d\ne 1$. In Section 8 they conjectured the unrestricted assertion. We use the numbering in the author manuscript, p.~21. Allouche and coauthors [2] later disproved regularity of abelian complexity for general automatic input. Their binary example codes a three-letter fixed point. Here the two letters themselves determine the two substitution blocks.
+
+\head{Theorem 1.} For each integer $q\ge 16$, form the binary blocks $w_0,w_1$ of length $q$ by putting ones precisely at the following positions, starting at zero.
+\[
+ S_0=\{2,12\},\qquad S_1=\{6,7,8\}.
+\]
+Let $x$ be the fixed point starting in zero of the morphism $e\mapsto w_e$. Each of $\Delta z_m$, $\Delta z_M$, and $\Delta\rho$ fails to be $q$-automatic. The three counting functions $z_m,z_M,\rho$ also fail to be $q$-regular.
+
+The first block begins in zero, both blocks contain both letters, and their zero counts are $q-2$ and $q-3$. Thus the fixed point exists, the morphism is primitive and $d=1$. Every factor recurs infinitely often. Indeed it lies in an iterated image of zero, hence in every block one level higher. Every binary pair occurs inside the two blocks.
+
+The idea is to track the best window that has a one at its start and another immediately after it. In these blocks there is only one pair of one-positions two places apart. This forces that endpoint condition to survive a change of scale.
+
+\tagline{This work used AI systems extensively for the proofs, programs and text. Independent AI reviews rederived the proof, and Theorem 1 is checked in Lean (Section 5). No human expert or journal has reviewed it.}
+
+\newpage
+\heading{2. Four window extrema}
+Let $U,L$ be the maximum and minimum numbers of ones in $x[i,i+n)$, with $n$ understood. Let $A,B$ be the corresponding maximum and minimum subject to $x_i=x_{i+n}=1$. The second endpoint is the first letter \emph{outside} the window. We use these quantities only when the restricted set is nonempty and $U>L$. At $n=1$ we have
+\[
+ (U,L,A,B)=(1,0,1,1).
+\]
+A one-place slide changes the count by $x_{i+n}-x_i$. All intermediate counts occur, so
+\[
+ z_m=n-U,\qquad z_M=n-L,\qquad \rho=U-L+1.
+\]
+For endpoint type $01$ the minimum and maximum are $L,U-1$. For type $10$ they are $L+1,U$. Indeed an ascent from a minimum to a later maximum must cross both extreme steps, and a descent in the other direction does the same. Recurrence supplies both orders.
+
+\head{Block calculation.} Write $P_e(j)$ for the number of ones strictly before position $j$ in $w_e$. Consider length $qn+s$ starting at $qi+j$, with $0\le j<q$. Put $e=x_i$, $f=x_{i+n}$ and let $h$ be the weight of the parent window. If $0\le j+s<q$, the new weight equals
+\[
+ 2n+h+P_f(j+s)-P_e(j).
+\]
+Each complete block contributes two plus its parent bit. The correction removes a prefix at the left and adds one at the right. The following entries give its minimum and maximum over allowed offsets $j$, for each parent type.
+\begin{center}
+\begin{tabular}{c|cccc}
+$s$ & $00$ & $01$ & $10$ & $11$\\
+\hline
+$-2$ & $[-1,0]$ & $[-1,2]$ & $[-2,1]$ & $[-2,0]$\\
+$-1$ & $[-1,0]$ & $[-1,2]$ & $[-2,1]$ & $[-1,0]$\\
+$2$  & $[0,1]$  & $[-1,2]$ & $[-2,1]$ & $[0,2]$\\
+$3$  & $[0,1]$  & $[-1,2]$ & $[-2,1]$ & $[0,3]$\\
+\end{tabular}
+\end{center}
+For a hand check use $P_0(j)=[j>2]+[j>12]$ and $P_1(j)=\min(3,\max(0,j-6))$, with brackets denoting indicators. Enumerate $j=0,\ldots,15$ at $q=16$, skipping invalid ends. At every newly allowed offset for $q>16$, both prefix lengths are at least 13. The correction there is $f-e$, within each displayed range.
+
+If $j+s<0$, the window loses only zeros from the two ends of the $n$ full blocks at $i$. If $j+s\ge q$, it differs only in zeros from the $n$ full blocks starting at $i+1$. Both images start with two zeros and end with at least three. Thus these cases give weights between $2n+L$ and $2n+U$, and their starting bit is zero.
+
+\newpage
+\heading{3. How the restriction becomes visible}
+For a function $F$ let $F_s=F(qn+s)$ and write $F$ without a subscript for $F(n)$. When $s=\pm 2$, the new endpoint bits can both be one only if the parent type is $11$. In fact the only positions at distance two in the union of the two supports are 6 and 8. The correction is $s$ for this unique ordered choice. Hence
+\[
+ A_s=2n+A+s,\qquad B_s=2n+B+s\qquad(s=\pm 2).
+\]
+For type $01$, adding corrections $-1$ and $2$ to $L$ and $U-1$ gives $L-1$ and $U+1$. Type $10$ gives the same two values from $L+1$ and $U$. Thus the unequal types give weights from $2n+L-1$ to $2n+U+1$ in all four rows. Each parent occurrence can use any allowed offset. Neither type $00$ nor the boundary cases can improve these extremes. Comparing with column $11$ now gives the full calculation.
+\begin{center}
+\begin{tabular}{c|cc}
+$s$ & $L_s-2n$ & $U_s-2n$\\
+\hline
+$-2$ & $\min(L-1,B-2)$ & $U+1$\\
+$-1$ & $L-1$ & $U+1$\\
+$2$ & $L-1$ & $\max(U+1,A+2)$\\
+$3$ & $L-1$ & $\max(U+1,A+3)$\\
+\end{tabular}
+\end{center}
+In particular both assumptions for the next step persist at offsets $-2$ and $2$. Put $D=U-A$ and $E=B-L$. Write $M(n)=qn-2$ and $R(n)=qn+2$. Subtracting the restricted and unrestricted counts gives
+\[
+ (D,E)\ \xrightarrow{M}\ (D+3,\max(0,E-1)),
+\]
+\[
+ (D,E)\ \xrightarrow{R}\ (\max(0,D-1),E+3).
+\]
+The neighboring rows reveal when either restriction can affect a first difference.
+\[
+ (\Delta U,\Delta L)(R(n))=([D\le 1],0),\qquad
+ (\Delta U,\Delta L)(M(n))=(0,[E=0]).
+\]
+At length one the initial pair is $(0,1)$. For positive integers $a,b$ define
+\[
+ N(a,b)=R^b(M^a(1)),\qquad H(a,b)=M^b(R^a(1)).
+\]
+Just before the last step the relevant deficit is $\max(0,3a-b+1)$ for $N$ and $\max(0,3a+2-b)$ for $H$. We have proved
+\[
+ (\Delta U,\Delta L)(N(a,b))=([b\ge 3a],0),
+\]
+\[
+ (\Delta U,\Delta L)(H(a,b))=(0,[b\ge 3a+2]).
+\]
+The initial $E=1$ shifts the second threshold. For $q=16$, $H(1,4)=1170910$ gives $\Delta L=0$, while $H(1,5)$ gives $\Delta L=1$.
+
+\newpage
+\heading{4. Distinguishable prefixes and independent sections}
+In the following display each parenthesis around a digit denotes a single digit, juxtaposition means concatenation and exponents mean repetition. The base-$q$ representations are
+\[
+ N(a,b)\quad (q-3)^{a-1}(q-2)\,2^b,
+\]
+\[
+ H(a,b)\quad 1\,2^{a-1}1\,(q-3)^{b-1}(q-2).
+\]
+Indeed $M$ subtracts one from the previous last digit and appends $q-2$, with no further borrow here. The map $R$ appends 2.
+
+Split the first line immediately before $2^b$ and the second immediately before the second 1. For any $a<a'$ the suffix with $b=3a$ distinguishes the first pair of prefixes for both $\Delta z_m=1-\Delta U$ and $\Delta\rho=\Delta U-\Delta L$. In the second line take $b=3a+2$ to distinguish the prefixes for $\Delta z_M=1-\Delta L$. Thus each automaton would need infinitely many states.
+
+For completeness, a $q$-section of $f$ is $n\mapsto f(q^k n+r)$ with $k\ge 0$ and $0\le r<q^k$. Integer $q$-regularity means these sections generate a finitely generated integer module. In particular their rational span has finite dimension. If $f$ has finite section dimension then so does $\Delta f$. Each section of the latter is a difference of sections of $f$, allowing also a shift by one in the argument when $r=q^k-1$.
+
+A suffix of length $k$ and value $r$ specifies exactly that section. On the first $m$ prefixes use suffixes indexed by $j=1,\ldots,m$, with $b=3j$ in the first line and $b=3j+2$ in the second. For $\Delta U$ and $\Delta L$ respectively the matrices have entries $[j\ge a]$, hence rank $m$. The first also works for $\Delta\rho$. Subtraction from the constant one preserves infinite section dimension. This proves Theorem 1. The same triangular matrices work over every field.
+
+\heading{5. Scope and verification}
+The construction makes no claim of minimal block length. It concerns the missing difference-one case and leaves the other cases of [1] intact. The coding in [2] records whether the number of base-four digits equal to 3 is divisible by three. Its bits at 3 and 15 agree, but appending a digit 3 after any number of zeros separates them. Thus those bits cannot determine their own length-$4^t$ blocks for any positive $t$.
+
+The accompanying program checks the correction table and computes selected extrema independently by trimming expanded factors that include both endpoints. The argument for arbitrary lengths and bases is the proof above.
+
+The file \texttt{lean/Conjecture10.lean} proves Theorem 1 in Lean 4.19.0 for every $q\ge 16$ from the definitions of factors, abelian complexity, automata and sections. It also proves existence of the fixed point and the three functions, the threshold formulas of Section 3, and that each part of Conjecture 10 is false as stated there. Primitivity, the digit strings of Section 4, the rank statement over other fields and the remarks on [2] are not in the Lean file.
+
+\heading{References}
+[1] F. Blanchet-Sadri, D. Seita and D. Wise. Computing abelian complexity of binary uniform morphic words. \emph{Theoretical Computer Science} 640 (2016), 41--51. \href{https://doi.org/10.1016/j.tcs.2016.05.046}{doi 10.1016/j.tcs.2016.05.046}.
+
+[2] J.-P. Allouche, N. Rampersad, M. Rigo, J. Shallit and M. Stipulanti. An example of an automatic sequence with non-regular abelian complexity. \href{https://arxiv.org/abs/2610.03837}{arXiv 2610.03837} (2026).
+\end{document}
